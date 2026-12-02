@@ -28,7 +28,7 @@ Tools:
 
 ## requirements
 Before starting the project, make sure the following software is installed:
-- Docker (desktop)
+- Docker
 - Git
 
 ## Getting Started  

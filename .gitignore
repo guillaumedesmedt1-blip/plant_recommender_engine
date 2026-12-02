@@ -5,3 +5,4 @@ obj/
 .env
 *.user
 *.suo
+gha-creds-*.json

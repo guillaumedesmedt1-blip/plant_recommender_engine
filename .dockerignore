@@ -6,3 +6,4 @@ obj/
 .vscode/
 .env
 README.md
+gha-creds-*.json
