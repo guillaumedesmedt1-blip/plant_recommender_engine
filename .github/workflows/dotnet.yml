@@ -1,7 +1,4 @@
-# This workflow will build a .NET project
-# For more information see: https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-net
-
-name: Build Plant Recommender
+name: Build and Deploy Plant Recommender
 
 on:
   push:
@@ -11,20 +8,55 @@ on:
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
     - uses: actions/checkout@v4
+
     - name: Setup .NET
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 9.0.x
+
     - name: Restore dependencies
       run: dotnet restore
+
     - name: Build
       run: dotnet build --no-restore
-    - name: Build Docker image
-      run: docker build -t plant-recommender:ci .
+
     - name: Test
       run: dotnet test --no-build --verbosity normal
+
+    - name: Build Docker image
+      run: docker build -t plant-recommender:ci .
+
+    - name: Authenticate to Google Cloud
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: google-github-actions/auth@v3
+      with:
+        workload_identity_provider: projects/620884729210/locations/global/workloadIdentityPools/github-actions-pool/providers/github-actions
+        service_account: github-actions-deployer@plant-recommender-engine.iam.gserviceaccount.com
+
+    - name: Setup Google Cloud CLI
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      uses: google-github-actions/setup-gcloud@v3
+
+    - name: Configure Docker authentication
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: gcloud auth configure-docker europe-west1-docker.pkg.dev --quiet
+
+    - name: Tag Docker image
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: docker tag plant-recommender:ci europe-west1-docker.pkg.dev/plant-recommender-engine/plant-recommender-repo/plant-recommender:${{ github.sha }}
+
+    - name: Push Docker image
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: docker push europe-west1-docker.pkg.dev/plant-recommender-engine/plant-recommender-repo/plant-recommender:${{ github.sha }}
+
+    - name: Deploy to Cloud Run
+      if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+      run: gcloud run deploy plant-recommender --image=europe-west1-docker.pkg.dev/plant-recommender-engine/plant-recommender-repo/plant-recommender:${{ github.sha }} --region=europe-west1 --project=plant-recommender-engine --quiet
