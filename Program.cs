@@ -11,4 +11,6 @@ var app = builder.Build();//effectief builden wat je geconfiged hebt hiervoor
 
 app.MapControllers();//maakt endpoints effectief beschikbaar
 
+app.MapGet("/", () => "Plant Recommender API is running!");
+
 app.Run();//webserver starten -> dan http://localhost:5281/api/recommendations/easy
