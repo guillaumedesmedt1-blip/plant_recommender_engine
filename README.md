@@ -31,9 +31,9 @@ The Plant Recommender Engine is deployed on Google Cloud Run and is publicly acc
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | API welcome message |
-| GET | `/api/recommendations/Easy` | Easy-care plants |
-| GET | `/api/recommendations/Medium` | Medium-difficulty plants |
-| GET | `/api/recommendations/Hard` | High-difficulty plants |
+| GET | `/api/recommendations/easy` | Easy-care plants |
+| GET | `/api/recommendations/medium` | Medium-difficulty plants |
+| GET | `/api/recommendations/hard` | High-difficulty plants |
 
 The recommendation endpoints return plant recommendations in JSON format.
 
@@ -81,11 +81,16 @@ The API will be available at:
 ```
 http://localhost:8080
 ```
-### API
-Get plant recommendations by difficulty:
-GET /api/recommendations/{difficulty}
+### Local API usage
+When running the application locally using Docker Compose,
+the API is available at:
 
-Example:
+http://localhost:8080
+
+With endpoint:
+/api/recommendations/{difficulty}
+
+Example request:
 http://localhost:8080/api/recommendations/easy
 
 Available difficulties: easy, medium, hard
