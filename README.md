@@ -69,7 +69,7 @@ Tools:
 ## Getting Started  
 Clone the repository:
 ```
-git clone <repository-url>
+git clone https://github.com/guillaumedesmedt1-blip/plant_recommender_engine.git
 cd plant_recommender_engine
 ```
 Start the application with command:
@@ -80,6 +80,11 @@ docker compose up --build
 The API will be available at:
 ```
 http://localhost:8080
+
+```
+Stop the running containers with:
+```
+docker compose down
 ```
 ### Local API usage
 When running the application locally using Docker Compose,
