@@ -8,10 +8,11 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.9" />
-    <Content Include="Data\plant.csv">
+    <Content Include="Data\Floradb_sample.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
   </Content>
+    <PackageReference Include="Microsoft.SemanticKernel" Version="1.83.0" />
   </ItemGroup>
 
 </Project>

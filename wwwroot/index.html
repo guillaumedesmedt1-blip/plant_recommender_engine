@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plant Recommender</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/app.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <h1>Plant Recommender</h1>
+        <p>Find the perfect plant for your home.</p>
+    </header>
+
+    <main>
+        <section class="preferences">
+            <h2>Your environment</h2>
+
+            <form id="plant-form">
+
+                <label for="lux">Available light (lux)</label>
+                <input type="number" id="lux"
+                       min="0" placeholder="e.g. 1500">
+
+                <label for="temperature">Temperature (°C)</label>
+                <input type="number" id="temperature"
+                       min="-50" max="60" step="0.5"
+                       placeholder="e.g. 19">
+
+                <label for="humidity">Humidity (%)</label>
+                <input type="number" id="humidity"
+                       min="0" max="100" placeholder="e.g. 50">
+
+                <label for="watering">Preferred watering interval (days)</label>
+                <input type="number" id="watering"
+                       min="1" placeholder="e.g. 14">
+
+                <label for="cat">Do you have a cat?</label>
+                <select id="cat">
+                    <option value="">Not specified</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+
+                <label for="dog">Do you have a dog?</label>
+                <select id="dog">
+                    <option value="">Not specified</option>
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+
+                <button type="submit">
+                    Find my plants
+                </button>
+
+            </form>
+        </section>
+
+        <section class="recommendations">
+            <h2>Your recommendations</h2>
+
+            <p id="status" role="status">
+                Fill in your preferences to discover suitable plants.
+            </p>
+
+            <div id="results"></div>
+        </section>
+    </main>
+
+    <footer>
+        Plant Recommender — Powered by FloraDB
+    </footer>
+</body>
+</html>

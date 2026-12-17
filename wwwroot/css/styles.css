@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f7f2;
+    color: #263b2d;
+}
+
+header {
+    background-color: #244c38;
+    color: white;
+    padding: 35px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 32px;
+}
+
+header p {
+    color: #d3e3d6;
+}
+
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.preferences,
+.recommendations {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #dfe5da;
+}
+
+h2 {
+    margin-top: 0;
+    color: #244c38;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd8cc;
+    border-radius: 6px;
+    background-color: #fafcf9;
+    font-size: 15px;
+}
+
+button {
+    margin-top: 15px;
+    padding: 14px;
+    background-color: #315c43;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #244c38;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+#results {
+    display: grid;
+    gap: 15px;
+}
+
+.plant-card {
+    padding: 20px;
+    border: 1px solid #dfe5da;
+    border-radius: 10px;
+    background-color: #fafcf9;
+}
+
+.plant-card h3 {
+    margin: 0;
+}
+
+.scientific-name {
+    font-style: italic;
+    color: #68796c;
+}
+
+.match-score {
+    color: #315c43;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.score-bar {
+    height: 8px;
+    background-color: #e0e9dd;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background-color: #68936a;
+}
+
+footer {
+    text-align: center;
+    color: #68796c;
+    padding: 25px;
+}
+
+/* Mobile devices */
+@media (max-width: 750px) {
+    main {
+        grid-template-columns: 1fr;
+    }
+}
+.plant-image {
+    width: 50%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: block;
+}

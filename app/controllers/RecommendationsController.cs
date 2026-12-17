@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using PlantRecommender.Services;
+using PlantRecommender.Models;
+using System.ComponentModel.DataAnnotations;
 
 namespace PlantRecommender.Controllers
 {
@@ -8,10 +10,11 @@ namespace PlantRecommender.Controllers
     public class RecommendationsController : ControllerBase//deze klasse erft dus uit ControllerBase (geeft handige functies zoals Ok, NotFound, BadRequest,...)
     {
         private readonly RecommenderService recommenderService;//field (deze controller heeft een variabele genaamd recommenderService die later naar een RecommenderService-object zal verwijzen.)(zie mapje services)
-
-        public RecommendationsController(RecommenderService recommenderService)//constructor
+        private readonly PersonalizedRecommenderService personalizedRecommenderService;
+        public RecommendationsController(RecommenderService recommenderService, PersonalizedRecommenderService personalizedRecommenderService)//constructor
         {
             this.recommenderService = recommenderService;
+            this.personalizedRecommenderService =  personalizedRecommenderService;
         }
 
         [HttpGet("{difficulty}")]
@@ -24,6 +27,16 @@ namespace PlantRecommender.Controllers
                 return NotFound("No recommendations found.");//404'tje
             }
             return Ok(recommendations);//anders statuscode 200 + recoms
+        }
+        [HttpPost("personalized")]
+        public IActionResult GetPersonalizedRecommendations([FromBody] UserProfile profile, [FromQuery, Range(1, 100)] int topN = 5)//frombody is de json body van de http request en fromquery de queryparameters in de url
+        {
+            if (profile.AvailableLux == null && profile.PreferredWateringDays == null && profile.Humidity == null)
+            {
+                return BadRequest("Please provide at least one scoring preference.");
+            }
+            var recommendations = personalizedRecommenderService.Recommend(profile, topN);
+            return Ok(recommendations);
         }
     }
 }
