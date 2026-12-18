@@ -9,22 +9,25 @@ namespace PlantRecommender.Controllers
     public class AgentController : ControllerBase
     {
         private readonly IWebHostEnvironment environment;
+        private readonly IConfiguration configuration;
 
-        public AgentController(IWebHostEnvironment environment)
+        public AgentController(
+            IWebHostEnvironment environment,
+            IConfiguration configuration)
         {
             this.environment = environment;
+            this.configuration = configuration;
         }
-
+        
         [HttpPost]
         public async Task<IActionResult> Chat(
             [FromBody] AgentRequest request)
         {
-            // Only allow local development for now
-            if (!environment.IsDevelopment())
+            if (!environment.IsDevelopment() &&
+                !configuration.GetValue<bool>("Agent:Enabled"))
             {
                 return NotFound();
             }
-
             var previousTurns = request.History
                 ?? new List<AgentTurn>();
 
