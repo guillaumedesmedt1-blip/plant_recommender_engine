@@ -1,6 +1,7 @@
 using System;
 
 using PlantRecommender.Services;
+using PlantRecommender.Agents;
 
 var builder = WebApplication.CreateBuilder(args);//voor config voor starten v.d. app
 
@@ -9,7 +10,10 @@ builder.Services.AddSingleton<RecommenderService>();//dependency injection -> ch
 builder.Services.AddSingleton<FloraPlantService>();//hierdoor wordt slechts één instantie van floraplantservice per applicatie aangemaakt en hoeven we niet bij iedere aanvraag het csv bestand opnieuw uit te lezen.
 //ook andere mogelijkheden dan singleton bv addtransient om bij elke http request te doen maar niet nodig hier omdat de database toch niet verandert
 builder.Services.AddSingleton<PersonalizedRecommenderService>();
+
+builder.Services.AddTransient<PlantAgent>();
 var app = builder.Build();//effectief builden wat je geconfiged hebt hiervoor
+
 
 app.UseDefaultFiles();//Zorgt ervoor dat index.html als standaardpagina geselecteerd wordt.
 app.UseStaticFiles();//Maakt bestanden uit wwwroot beschikbaar via HTTP.

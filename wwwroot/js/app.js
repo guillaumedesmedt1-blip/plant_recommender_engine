@@ -209,3 +209,141 @@ function formatToxicity(value) {
 
     return "Unknown";
 }
+// ========================================
+// AI Plant Assistant
+// ========================================
+
+// Retrieve HTML elements
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+const chatMessages = document.getElementById("chat-messages");
+const chatSend = document.getElementById("chat-send");
+const chatStatus = document.getElementById("chat-status");
+const chatReset = document.getElementById("chat-reset");
+
+// Store conversation history
+let chatHistory = [];
+
+const welcomeMessage =
+    "Hello! Tell me about your home and I'll help " +
+    "you find the right houseplants.";
+
+
+// Display a message in the chat window
+function addChatMessage(message, role) {
+
+    const messageElement = document.createElement("div");
+
+    messageElement.className =
+        `chat-message ${role}-message`;
+
+    messageElement.textContent = message;
+
+    chatMessages.appendChild(messageElement);
+
+    // Automatically scroll to the latest message
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+
+// Send a message to the AI agent
+chatForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const message = chatInput.value.trim();
+
+    if (message === "") {
+        return;
+    }
+
+    // Display the user's message
+    addChatMessage(message, "user");
+
+    chatInput.value = "";
+
+    // Disable controls while waiting
+    chatSend.disabled = true;
+    chatInput.disabled = true;
+    chatReset.disabled = true;
+
+    chatStatus.textContent = "Plant Assistant is thinking...";
+
+    try {
+
+        const response = await fetch("/api/agent", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message,
+                history: chatHistory
+            })
+
+        });
+
+        if (!response.ok) {
+
+            if (response.status === 404) {
+                throw new Error(
+                    "The AI assistant is currently unavailable."
+                );
+            }
+
+            if (response.status === 429) {
+                throw new Error(
+                    "Request limit reached. Please try again later."
+                );
+            }
+
+            throw new Error(
+                `Request failed: ${response.status}`
+            );
+        }
+
+        const data = await response.json();
+
+        // Display the agent's answer
+        addChatMessage(data.answer, "assistant");
+
+        // Update conversation history
+        chatHistory = data.history;
+
+        chatStatus.textContent = "";
+
+    } catch (error) {
+
+        chatStatus.textContent = error.message;
+
+        // Restore the message so the user can retry
+        chatInput.value = message;
+
+    } finally {
+
+        chatSend.disabled = false;
+        chatInput.disabled = false;
+        chatReset.disabled = false;
+
+        chatInput.focus();
+    }
+});
+
+
+// Reset the conversation
+chatReset.addEventListener("click", function () {
+
+    chatHistory = [];
+
+    chatMessages.replaceChildren();
+
+    addChatMessage(welcomeMessage, "assistant");
+
+    chatStatus.textContent = "";
+    chatInput.value = "";
+
+    chatInput.focus();
+});

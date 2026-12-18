@@ -59,7 +59,49 @@
 
             </form>
         </section>
+<section class="agent-panel">
 
+    <h2>AI Plant Assistant</h2>
+
+    <p class="agent-description">
+        Describe your environment and preferences
+        to receive personalized plant recommendations.
+    </p>
+
+    <div id="chat-messages" role="log" aria-live="polite">
+
+        <div class="chat-message assistant-message">
+            Hello! Tell me about your home and I'll help
+            you find the right houseplants.
+        </div>
+
+    </div>
+
+    <form id="chat-form">
+
+        <input
+            type="text"
+            id="chat-input"
+            placeholder="Ask your plant assistant..."
+            maxlength="1000"
+            autocomplete="off"
+            aria-label="Message to plant assistant"
+            required
+        >
+
+        <button type="submit" id="chat-send">
+            Send
+        </button>
+
+    </form>
+
+    <p id="chat-status" role="status"></p>
+
+    <button type="button" id="chat-reset">
+        Reset conversation
+    </button>
+
+</section>
         <section class="recommendations">
             <h2>Your recommendations</h2>
 
